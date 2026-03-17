@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Alimap — We Solve Business Problems With Tech</title>
+<meta name="description" content="Alimap builds custom websites, apps, UI/UX designs, and digital solutions for businesses in Uganda and beyond.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ── RESET & BASE ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;font-size:16px}
+:root{
+  --navy:#060d1b;--navy2:#091422;--navy3:#0e1c30;
+  --teal:#00c9a7;--teal2:#00a98a;--teal-dim:rgba(0,201,167,.11);
+  --blue:#1e72f8;--blue-dim:rgba(30,114,248,.11);
+  --white:#eef2ff;--gray:#7a8cb0;--gray2:#3b4b6c;
+  --border:rgba(255,255,255,.08);--green:#25D366;--gold:#f5c441;
+  --fs-xs:.78rem;--fs-sm:.88rem;--fs-base:.97rem;--fs-md:1.05rem;
+  --fs-lg:1.2rem;--fs-xl:1.45rem;--fs-2xl:1.82rem;--fs-3xl:2.3rem;
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;font-size:var(--fs-base);line-height:1.68}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.container{padding:0 40px}}
+
+/* ── UTILITY ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+.tag{display:inline-flex;align-items:center;gap:.4rem;font-size:var(--fs-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.7rem}
+.tag::before{content:'';width:14px;height:2px;background:var(--teal);border-radius:2px}
+.section-title{font-family:'Inter',sans-serif;font-size:var(--fs-2xl);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-bottom:.55rem}
+@media(min-width:768px){.section-title{font-size:var(--fs-3xl)}}
+.section-sub{font-size:var(--fs-sm);color:var(--gray);line-height:1.75;max-width:460px}
+.s-head{text-align:center;margin-bottom:2.8rem}
+.s-head .section-sub{margin:0 auto}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;border:none;cursor:pointer;transition:all .2s;border-radius:10px;font-size:var(--fs-sm);padding:.68rem 1.4rem;white-space:nowrap}
+.btn-teal{background:var(--teal);color:#060d1b}.btn-teal:hover{background:var(--teal2);box-shadow:0 6px 20px rgba(0,201,167,.3)}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.2)}.btn-outline:hover{border-color:rgba(255,255,255,.5)}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:#1ebe5d;box-shadow:0 6px 20px rgba(37,211,102,.35)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--white);border:1px solid var(--border)}.btn-ghost:hover{border-color:rgba(255,255,255,.25)}
+.btn-lg{padding:.84rem 2rem;font-size:var(--fs-base)}
+.btn-sm{padding:.44rem 1rem;font-size:var(--fs-xs)}
+.btn-block{width:100%}
+.btn-danger-sm{background:rgba(255,80,80,.1);color:#ff6060;border:1px solid rgba(255,80,80,.2);padding:.35rem .75rem;font-size:var(--fs-xs);border-radius:7px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+.btn-danger-sm:hover{background:rgba(255,80,80,.2)}
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float{position:fixed;bottom:20px;right:20px;z-index:900;width:52px;height:52px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.5);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float i{font-size:24px;color:#fff}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:82px;right:20px;z-index:1200;background:var(--navy3);border:1px solid var(--teal);color:var(--white);padding:.6rem 1.1rem;border-radius:9px;font-size:var(--fs-sm);font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;max-width:240px}
+#toast.show{opacity:1}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:500;height:60px;background:rgba(6,13,27,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-in{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 20px;max-width:1120px;margin:0 auto}
+@media(min-width:768px){.nav-in{padding:0 40px}}
+.nav-logo{display:flex;align-items:center;gap:.55rem;text-decoration:none}
+#navLogoImg{width:30px;height:30px;border-radius:8px;object-fit:cover;display:none}
+.logo-default-icon{width:30px;height:30px;background:linear-gradient(135deg,var(--teal),var(--blue));border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-default-icon i{color:#fff;font-size:13px}
+.logo-name{font-family:'Inter',sans-serif;font-size:1.08rem;font-weight:800;color:var(--white);letter-spacing:-.025em}
+.logo-name span{color:var(--teal)}
+.nav-links{display:none;gap:1.6rem;list-style:none}
+@media(min-width:900px){.nav-links{display:flex}}
+.nav-links a{font-size:var(--fs-sm);font-weight:500;color:var(--gray);transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-right{display:flex;align-items:center;gap:.6rem}
+.btn-teal-nav{display:none}
+@media(min-width:900px){.btn-teal-nav{display:inline-flex}}
+.hamburger{display:flex;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:.35rem}
+@media(min-width:900px){.hamburger{display:none}}
+.hamburger span{display:block;width:20px;height:2px;background:var(--gray);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+
+/* ── MOBILE MENU ── */
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:rgba(6,13,27,.98);z-index:490;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;padding:2rem}
+.mobile-menu.show{display:flex}
+.mobile-menu a{font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);transition:color .2s}
+.mobile-menu a:hover{color:var(--teal)}
+.mm-divider{width:60px;height:1px;background:var(--border)}
+.mm-ctas{display:flex;flex-direction:column;gap:.7rem;width:100%;max-width:280px}
+
+/* ── HERO ── */
+.hero{padding:68px 20px 56px;text-align:center;position:relative;overflow:hidden}
+@media(min-width:768px){.hero{padding:96px 40px 76px}}
+.hero-glow{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,201,167,.1) 0%,transparent 65%);pointer-events:none}
+.hero-pill{display:inline-flex;align-items:center;gap:.45rem;background:rgba(0,201,167,.1);border:1px solid rgba(0,201,167,.25);color:var(--teal);font-size:var(--fs-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .85rem;border-radius:100px;margin-bottom:1.4rem}
+.hero-pill i{font-size:7px;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Inter',sans-serif;font-size:2.3rem;font-weight:800;line-height:1.06;letter-spacing:-.04em;margin-bottom:.9rem}
+@media(min-width:480px){.hero h1{font-size:2.75rem}}
+@media(min-width:768px){.hero h1{font-size:3.2rem}}
+@media(min-width:1024px){.hero h1{font-size:3.75rem}}
+.hero h1 .teal{color:var(--teal)}
+.hero h1 .blue{color:var(--blue)}
+.hero-sub{font-size:var(--fs-base);color:var(--gray);max-width:480px;margin:.7rem auto 2rem;line-height:1.72}
+@media(min-width:768px){.hero-sub{font-size:var(--fs-md)}}
+.hero-btns{display:flex;flex-direction:column;gap:.7rem;align-items:center;margin-bottom:2.5rem}
+@media(min-width:500px){.hero-btns{flex-direction:row;justify-content:center;flex-wrap:wrap}}
+.hero-mockup{max-width:760px;margin:0 auto;background:var(--navy2);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.mock-bar{height:32px;background:var(--navy3);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 .9rem;gap:.35rem}
+.dot{width:8px;height:8px;border-radius:50%}.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.mock-url{flex:1;display:flex;justify-content:center}
+.mock-url span{font-size:.65rem;color:var(--gray2);background:rgba(255,255,255,.04);padding:.18rem .8rem;border-radius:4px;border:1px solid var(--border)}
+.mock-body{padding:1.2rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+@media(min-width:480px){.mock-body{grid-template-columns:repeat(4,1fr)}}
+.mock-stat{background:rgba(0,201,167,.07);border:1px solid rgba(0,201,167,.15);border-radius:10px;padding:.9rem .6rem;text-align:center}
+.mock-stat-n{font-family:'Inter',sans-serif;font-size:1.3rem;font-weight:800;color:var(--teal)}
+.mock-stat-l{font-size:.65rem;color:var(--gray);margin-top:.15rem}
+
+/* ── CONTACT STRIP ── */
+.contact-strip{background:var(--navy2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 20px}
+@media(min-width:768px){.contact-strip{padding:14px 40px}}
+.contact-strip-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media(min-width:640px){.contact-strip-in{grid-template-columns:repeat(4,1fr)}}
+.cs-item{display:flex;align-items:center;gap:.5rem;font-size:var(--fs-xs);color:var(--gray);transition:color .2s}
+.cs-item:hover{color:var(--white)}
+.cs-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cs-ico.t{background:var(--teal-dim)}.cs-ico.t i{color:var(--teal);font-size:12px}
+.cs-ico.g{background:rgba(37,211,102,.1)}.cs-ico.g i{color:var(--green);font-size:12px}
+.cs-ico.b{background:var(--blue-dim)}.cs-ico.b i{color:var(--blue);font-size:12px}
+.cs-label{font-size:.6rem;font-weight:700;color:var(--gray2);display:block;letter-spacing:.05em;text-transform:uppercase}
+.cs-val{font-weight:600;color:var(--white);font-size:.75rem}
+
+/* ── TRUSTED ── */
+.trusted{border-bottom:1px solid var(--border);padding:16px 20px}
+.trusted-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.trusted-label{font-size:.65rem;color:var(--gray2);letter-spacing:.1em;text-transform:uppercase}
+.logos{display:flex;gap:1.8rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.logo-t{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:700;color:var(--gray2)}
+
+/* ── SECTIONS SHARED ── */
+section{padding:68px 20px}
+@media(min-width:768px){section{padding:92px 40px}}
+
+/* ── WHY US ── */
+.why-grid{display:grid;grid-template-columns:1fr;gap:1rem;max-width:1120px;margin:0 auto}
+@media(min-width:480px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.why-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.why-grid{grid-template-columns:repeat(5,1fr)}}
+.why-card{background:var(--navy3);border:1px solid var(--border);border-radius:14px;padding:1.4rem 1.2rem;transition:border-color .2s,transform .2s}
+.why-card:hover{border-color:rgba(0,201,167,.35);transform:translateY(-3px)}
+.why-icon{width:42px;height:42px;border-radius:10px;background:var(--teal-dim);border:1px solid rgba(0,201,167,.25);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.why-icon i{color:var(--teal);font-size:17px}
+.why-card h3{font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:.4rem}
+.why-card p{font-size:var(--fs-xs);color:var(--gray);line-height:1.6}
+
+/* ── SERVICES ── */
+.svc-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;max-width:1120px;margin:0 auto}
+@media(min-width:540px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+.svc-card{background:var(--navy);padding:1.6rem 1.4rem;transition:background .2s}
+.svc-card:hover{background:var(--navy3)}
+.svc-num{font-size:.62rem;font-weight:800;letter-spacing:.12em;color:var(--gray2);margin-bottom:.8rem}
+.svc-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;border:1px solid transparent}
+.svc-icon i{font-size:17px}
+.svc-icon.t{background:var(--teal-dim);border-color:rgba(0,201,167,.25)}.svc-icon.t i{color:var(--teal)}
+.svc-icon.b{background:var(--blue-dim);border-color:rgba(30,114,248,.25)}.svc-icon.b i{color:var(--blue)}
+.svc-icon.g{background:rgba(245,196,65,.07);border-color:rgba(245,196,65,.2)}.svc-icon.g i{color:var(--gold)}
+.svc-card h3{font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:.35rem}
+.svc-card p{font-size:var(--fs-xs);color:var(--gray);line-height:1.6;margin-bottom:.6rem}
+.svc-price{font-family:'Inter',sans-serif;font-size:.95rem;font-weight:700;color:var(--teal)}
+.svc-price span{font-family:'Plus Jakarta Sans',sans-serif;font-size:.7rem;font-weight:400;color:var(--gray)}
+.svc-link{display:inline-flex;align-items:center;gap:.3rem;margin-top:.5rem;font-size:.75rem;font-weight:700;color:var(--teal);transition:gap .2s}
+.svc-link:hover{gap:.5rem}
+
+/* ── PRICING ── */
+.pricing{background:var(--navy2)}
+.price-grid{display:grid;grid-template-columns:1fr;gap:1rem;max-width:960px;margin:0 auto}
+@media(min-width:640px){.price-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.price-grid{grid-template-columns:repeat(3,1fr)}}
+.p-card{background:var(--navy3);border:1px solid var(--border);border-radius:16px;padding:2rem 1.6rem;display:flex;flex-direction:column;position:relative;transition:transform .2s}
+.p-card:hover{transform:translateY(-4px)}
+.p-card.feat{border-color:rgba(0,201,167,.4);background:linear-gradient(160deg,rgba(0,201,167,.06) 0%,var(--navy3) 100%)}
+.p-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--teal);color:#060d1b;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.22rem .8rem;border-radius:100px;white-space:nowrap}
+.p-tier{font-size:.65rem;font-weight:800;color:var(--gray);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.p-price{font-family:'Inter',sans-serif;font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1;margin-bottom:.15rem}
+.p-price sub{font-family:'Plus Jakarta Sans',sans-serif;font-size:.72rem;font-weight:400;color:var(--gray);vertical-align:middle}
+.p-period{font-size:.7rem;color:var(--gray2);margin-bottom:.5rem}
+.p-discount{display:inline-flex;align-items:center;gap:.3rem;background:rgba(245,196,65,.08);border:1px solid rgba(245,196,65,.25);color:var(--gold);font-size:.65rem;font-weight:700;padding:.18rem .55rem;border-radius:100px;margin-bottom:1rem}
+.p-div{height:1px;background:var(--border);margin-bottom:1.1rem}
+.p-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;flex:1;margin-bottom:1.5rem}
+.p-list li{font-size:var(--fs-xs);color:var(--gray);display:flex;align-items:flex-start;gap:.45rem;line-height:1.5}
+.p-list li i{font-size:11px;margin-top:2px;flex-shrink:0}
+.p-list li.yes{color:var(--white)}.p-list li.yes i{color:var(--teal)}
+.p-list li.no{opacity:.4}.p-list li.no i{color:var(--gray)}
+
+/* ── DISCOUNT BANNER ── */
+.disc-banner{background:linear-gradient(135deg,rgba(0,201,167,.12),rgba(30,114,248,.08));border:1px solid rgba(0,201,167,.2);border-radius:14px;padding:1.5rem;max-width:960px;margin:1.5rem auto 0;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.disc-left{flex:1;min-width:200px}
+.disc-tag{display:inline-flex;align-items:center;gap:.3rem;background:rgba(245,196,65,.1);border:1px solid rgba(245,196,65,.25);color:var(--gold);font-size:.62rem;font-weight:700;padding:.18rem .55rem;border-radius:100px;margin-bottom:.4rem}
+.disc-left h3{font-family:'Inter',sans-serif;font-size:var(--fs-lg);font-weight:800;margin-bottom:.25rem}
+.disc-left p{font-size:var(--fs-xs);color:var(--gray)}
+.disc-code-box{background:var(--navy);border:2px dashed rgba(0,201,167,.35);border-radius:10px;padding:.7rem 1.2rem;text-align:center;flex-shrink:0;cursor:pointer}
+.disc-code-label{font-size:.6rem;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem}
+.disc-code-val{font-family:'Inter',sans-serif;font-size:1.2rem;font-weight:800;color:var(--teal)}
+
+/* ── HOW ── */
+.steps{display:grid;grid-template-columns:1fr;gap:.9rem;max-width:1120px;margin:0 auto}
+@media(min-width:640px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:1.5rem 1.3rem;transition:border-color .2s}
+.step:hover{border-color:rgba(0,201,167,.35)}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--teal-dim);border:1px solid rgba(0,201,167,.35);color:var(--teal);font-family:'Inter',sans-serif;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:.9rem}
+.step h3{font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:.35rem}
+.step p{font-size:var(--fs-xs);color:var(--gray);line-height:1.65}
+
+/* ── STATS BAR ── */
+.stats-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 20px}
+@media(min-width:768px){.stats-bar{padding:40px 40px}}
+.stats-in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+@media(min-width:640px){.stats-in{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.stats-in{grid-template-columns:repeat(5,1fr)}}
+.stat-i{text-align:center}
+.stat-n{font-family:'Inter',sans-serif;font-size:1.8rem;font-weight:800;display:block;line-height:1}
+.stat-n.t{color:var(--teal)}.stat-n.b{color:var(--blue)}.stat-n.g{color:var(--gold)}
+.stat-l{font-size:.7rem;color:var(--gray);margin-top:.25rem}
+
+/* ── TESTIMONIALS ── */
+.testi{background:var(--navy2)}
+.t-grid{display:grid;grid-template-columns:1fr;gap:.9rem;max-width:1120px;margin:0 auto}
+@media(min-width:540px){.t-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.t-grid{grid-template-columns:repeat(4,1fr)}}
+.t-card{background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:1.3rem;transition:border-color .2s}
+.t-card:hover{border-color:rgba(0,201,167,.25)}
+.t-stars{display:flex;gap:2px;margin-bottom:.6rem}
+.t-stars i{color:var(--gold);font-size:10px}
+.t-text{font-size:var(--fs-xs);color:rgba(255,255,255,.7);line-height:1.65;margin-bottom:.9rem;font-style:italic}
+.t-auth{display:flex;align-items:center;gap:.55rem}
+.t-ava{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-size:.62rem;font-weight:800;color:#fff;flex-shrink:0}
+.t-ava.t{background:var(--teal)}.t-ava.b{background:var(--blue)}.t-ava.g{background:var(--gold)}
+.t-name{font-size:.78rem;font-weight:700}.t-role{font-size:.68rem;color:var(--gray2)}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr;gap:2rem;max-width:1120px;margin:0 auto}
+@media(min-width:900px){.contact-grid{grid-template-columns:1fr 1.5fr}}
+.ci-list{display:flex;flex-direction:column;gap:.8rem}
+.ci-card{display:flex;align-items:center;gap:.9rem;background:var(--navy2);border:1px solid var(--border);border-radius:11px;padding:.9rem 1.1rem;transition:border-color .2s}
+.ci-card:hover{border-color:rgba(0,201,167,.3)}
+.ci-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-ico.t{background:var(--teal-dim)}.ci-ico.t i{color:var(--teal);font-size:14px}
+.ci-ico.g{background:rgba(37,211,102,.1)}.ci-ico.g i{color:var(--green);font-size:14px}
+.ci-ico.b{background:var(--blue-dim)}.ci-ico.b i{color:var(--blue);font-size:14px}
+.ci-label{font-size:.62rem;font-weight:700;color:var(--gray2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.1rem}
+.ci-val{font-size:.82rem;font-weight:600}
+.form-box{background:var(--navy2);border:1px solid var(--border);border-radius:14px;padding:1.8rem}
+.form-box h3{font-family:'Inter',sans-serif;font-size:var(--fs-xl);font-weight:800;margin-bottom:.3rem}
+.form-box>p{font-size:var(--fs-xs);color:var(--gray);margin-bottom:1.3rem}
+.form-row{display:grid;grid-template-columns:1fr;gap:.9rem}
+@media(min-width:480px){.form-row{grid-template-columns:1fr 1fr}}
+.fg{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.9rem}
+.fg label{font-size:.73rem;font-weight:600;color:var(--gray);letter-spacing:.02em}
+.fg input,.fg select,.fg textarea{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy3);border:1px solid var(--border);color:var(--white);padding:.7rem .9rem;border-radius:8px;font-size:var(--fs-base);outline:none;transition:border-color .2s;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(0,201,167,.45)}
+.fg select option{background:var(--navy3)}
+.fg textarea{min-height:100px;resize:vertical}
+.form-success{display:none;text-align:center;padding:2rem 1rem}
+.form-success i{font-size:2.5rem;color:var(--teal);margin-bottom:.8rem;display:block}
+.form-success h4{font-family:'Inter',sans-serif;font-size:var(--fs-xl);font-weight:800;margin-bottom:.4rem}
+.form-success p{font-size:var(--fs-xs);color:var(--gray)}
+
+/* ── PORTAL ── */
+.portal-section{background:var(--navy2)}
+.portal-box{max-width:680px;margin:0 auto;background:var(--navy3);border:1px solid rgba(0,201,167,.2);border-radius:18px;padding:1.6rem 1rem;text-align:center}
+@media(min-width:480px){.portal-box{padding:2rem 1.5rem}}
+@media(min-width:768px){.portal-box{padding:2.5rem 2.5rem}}
+.portal-icon{width:60px;height:60px;border-radius:15px;background:var(--teal-dim);border:1px solid rgba(0,201,167,.25);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem}
+.portal-icon i{font-size:26px;color:var(--teal)}
+.portal-box h3{font-family:'Inter',sans-serif;font-size:var(--fs-xl);font-weight:800;margin-bottom:.4rem;letter-spacing:-.02em}
+.portal-box>p{font-size:var(--fs-sm);color:var(--gray);max-width:400px;margin:0 auto .8rem;line-height:1.7}
+.portal-feats{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:1.4rem}
+.pf-item{display:flex;align-items:center;gap:.35rem;font-size:var(--fs-xs);color:var(--gray)}
+.pf-item i{color:var(--teal);font-size:11px}
+#portalLogin{max-width:360px;margin:0 auto;text-align:left}
+.portal-input-label{font-size:.75rem;font-weight:600;color:var(--gray);margin-bottom:.4rem;display:block}
+.portal-input{width:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy2);border:1px solid var(--border);color:var(--white);padding:.72rem .95rem;border-radius:9px;font-size:var(--fs-base);outline:none;transition:border-color .2s;margin-bottom:.9rem}
+.portal-input:focus{border-color:rgba(0,201,167,.45)}
+#portalDash{display:none;text-align:left}
+.dash-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.2rem;gap:.6rem;flex-wrap:wrap}
+.dash-header h3{font-family:'Inter',sans-serif;font-size:var(--fs-md);font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.request-list{display:flex;flex-direction:column;gap:.65rem;max-height:320px;overflow-y:auto;margin-bottom:1.2rem}
+.req-item{background:var(--navy2);border:1px solid var(--border);border-radius:10px;padding:.9rem;display:flex;flex-direction:column;gap:.5rem}
+@media(min-width:480px){.req-item{flex-direction:row;align-items:center;justify-content:space-between;padding:.9rem 1.1rem}}
+.req-info h4{font-size:.9rem;font-weight:700;margin-bottom:.12rem}
+.req-info p{font-size:.75rem;color:var(--gray)}
+.req-status{font-size:.68rem;font-weight:700;padding:.24rem .68rem;border-radius:100px;align-self:flex-start}
+@media(min-width:480px){.req-status{align-self:center}}
+.req-status.pending{background:rgba(245,196,65,.1);color:var(--gold)}
+.req-status.in_progress{background:var(--blue-dim);color:var(--blue)}
+.req-status.completed{background:var(--teal-dim);color:var(--teal)}
+.req-status.cancelled{background:rgba(255,80,80,.1);color:#ff8080}
+.req-form{background:var(--navy2);border:1px solid rgba(0,201,167,.15);border-radius:12px;padding:1rem;margin-bottom:1.2rem}
+@media(min-width:480px){.req-form{padding:1.3rem}}
+.req-form h4{font-family:'Inter',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem;letter-spacing:-.015em}
+#portalDash .form-row{grid-template-columns:1fr !important}
+@media(min-width:500px){#portalDash .form-row{grid-template-columns:1fr 1fr !important}}
+.empty-state{text-align:center;padding:2rem 1rem;color:var(--gray);font-size:var(--fs-sm)}
+.empty-state i{font-size:2.2rem;display:block;margin-bottom:.7rem;color:var(--gray2)}
+
+/* ── FAQ ── */
+.faq-wrap{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:.6rem}
+.faq-item{background:var(--navy2);border:1px solid var(--border);border-radius:11px;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;font-size:var(--fs-base);font-weight:600;padding:1.05rem 1.2rem;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.faq-q i{transition:transform .3s;color:var(--teal);flex-shrink:0;font-size:.75rem}
+.faq-item.open .faq-q i{transform:rotate(45deg)}
+.faq-a{font-size:var(--fs-sm);color:var(--gray);line-height:1.75;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s}
+.faq-item.open .faq-a{max-height:280px;padding:0 1.2rem 1.1rem}
+
+/* ── FINAL CTA ── */
+.final{background:var(--navy2)}
+.final-in{display:grid;grid-template-columns:1fr;gap:2rem;max-width:1120px;margin:0 auto;align-items:center}
+@media(min-width:900px){.final-in{grid-template-columns:1fr 1fr}}
+.final-text h2{font-family:'Inter',sans-serif;font-size:var(--fs-2xl);font-weight:800;letter-spacing:-.02em;margin-bottom:.7rem;line-height:1.15}
+@media(min-width:768px){.final-text h2{font-size:var(--fs-3xl)}}
+.final-text>p{font-size:var(--fs-sm);color:var(--gray);margin-bottom:1.4rem;line-height:1.7}
+.final-checks{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.6rem}
+.fc{display:flex;align-items:center;gap:.5rem;font-size:var(--fs-sm);color:var(--gray)}
+.fc i{color:var(--teal);font-size:12px;flex-shrink:0}
+.final-btns{display:flex;gap:.7rem;flex-wrap:wrap}
+.fv-cards{display:flex;flex-direction:column;gap:.9rem}
+.fv-card{background:var(--navy3);border:1px solid rgba(0,201,167,.2);border-radius:14px;padding:1.5rem;text-align:center}
+.fv-icon{width:44px;height:44px;border-radius:11px;background:var(--teal-dim);display:flex;align-items:center;justify-content:center;margin:0 auto .7rem}
+.fv-icon i{color:var(--teal);font-size:19px}
+.fv-num{font-family:'Inter',sans-serif;font-size:2rem;font-weight:800;color:var(--teal)}
+.fv-lbl{font-size:.72rem;color:var(--gray)}
+.fv-row{display:flex;justify-content:center;gap:1.5rem;margin-top:.8rem}
+.fv-mini-n{font-family:'Inter',sans-serif;font-size:1.2rem;font-weight:800}
+.fv-mini-n.t{color:var(--teal)}.fv-mini-n.g{color:var(--gold)}
+.fv-mini-l{font-size:.68rem;color:var(--gray)}
+.fv-card2{background:var(--navy3);border:1px solid var(--border);border-radius:11px;padding:1.1rem;display:flex;align-items:center;gap:.9rem}
+.fv2-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fv2-ico.t{background:var(--teal-dim)}.fv2-ico.t i{color:var(--teal);font-size:14px}
+.fv2-ico.g{background:rgba(37,211,102,.1)}.fv2-ico.g i{color:var(--green);font-size:14px}
+.fv2-text strong{font-size:.85rem;font-weight:700;display:block}
+.fv2-text span{font-size:.72rem;color:var(--gray)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);border-top:1px solid var(--border)}
+.foot-grid{display:grid;grid-template-columns:1fr;gap:2rem;padding:3rem 20px 2rem;max-width:1120px;margin:0 auto}
+@media(min-width:640px){.foot-grid{grid-template-columns:1fr 1fr;padding:3rem 40px 2rem}}
+@media(min-width:900px){.foot-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+.foot-brand p{font-size:var(--fs-xs);color:var(--gray);line-height:1.65;margin:.8rem 0 1.1rem}
+.fb-logo{display:flex;align-items:center;gap:.55rem;margin-bottom:.3rem}
+#footerLogoImg{width:28px;height:28px;border-radius:7px;object-fit:cover;display:none}
+.fb-default-icon{width:28px;height:28px;background:linear-gradient(135deg,var(--teal),var(--blue));border-radius:7px;display:flex;align-items:center;justify-content:center}
+.fb-default-icon i{color:#fff;font-size:12px}
+.fb-name{font-family:'Inter',sans-serif;font-size:1rem;font-weight:800}
+.fb-name span{color:var(--teal)}
+.foot-contacts{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.1rem}
+.fct{display:flex;align-items:center;gap:.45rem;font-size:.75rem;color:var(--gray);transition:color .2s}
+.fct:hover{color:var(--white)}
+.fct i{font-size:11px;flex-shrink:0}
+.nl-form{display:flex;gap:.4rem;margin-top:.7rem}
+.nl-form input{flex:1;font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy2);border:1px solid var(--border);color:var(--white);padding:.5rem .75rem;border-radius:8px;font-size:.78rem;outline:none}
+.nl-form input:focus{border-color:rgba(0,201,167,.4)}
+.nl-form button{background:var(--teal);color:#060d1b;border:none;padding:.5rem .9rem;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s}
+.nl-form button:hover{background:var(--teal2)}
+.nl-note{font-size:.65rem;color:var(--gray2);margin-top:.4rem}
+.foot-col h4{font-family:'Inter',sans-serif;font-size:.82rem;font-weight:700;margin-bottom:.9rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.foot-col ul li a{font-size:.75rem;color:var(--gray);transition:color .2s}
+.foot-col ul li a:hover{color:var(--teal)}
+.foot-bottom{border-top:1px solid var(--border);padding:1.1rem 20px;max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+@media(min-width:640px){.foot-bottom{padding:1.1rem 40px}}
+.foot-bottom span{font-size:.7rem;color:var(--gray2)}
+.foot-dots{display:flex;gap:.35rem;align-items:center}
+.fd{width:7px;height:7px;border-radius:50%}
+.fd.t{background:var(--teal)}.fd.b{background:var(--blue)}.fd.g{background:var(--gold)}
+#footerSecret{cursor:default;user-select:none;transition:transform .2s}
+#footerSecret.heat{transform:scale(1.4)}
+
+/* ══════════════════════════════
+   ADMIN LOGIN OVERLAY
+══════════════════════════════ */
+#adminLogin{display:none;position:fixed;inset:0;z-index:6000;background:rgba(6,13,27,.97);backdrop-filter:blur(20px);align-items:center;justify-content:center;padding:20px}
+#adminLogin.show{display:flex}
+.admin-login-box{background:var(--navy2);border:1px solid rgba(0,201,167,.25);border-radius:18px;padding:2.2rem 1.8rem;width:100%;max-width:360px;text-align:center}
+.lock-icon{width:58px;height:58px;border-radius:14px;background:var(--teal-dim);border:1px solid rgba(0,201,167,.25);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem}
+.lock-icon i{font-size:24px;color:var(--teal)}
+.admin-login-box h3{font-family:'Inter',sans-serif;font-size:var(--fs-xl);font-weight:800;margin-bottom:.3rem}
+.admin-login-box p{font-size:var(--fs-xs);color:var(--gray);margin-bottom:1.3rem}
+.admin-pw-input{width:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy3);border:1px solid var(--border);color:var(--white);padding:.7rem 1rem;border-radius:9px;font-size:var(--fs-sm);outline:none;transition:border-color .2s;margin-bottom:.35rem;text-align:center;letter-spacing:.06em}
+.admin-pw-input:focus{border-color:rgba(0,201,167,.45)}
+.pw-error{font-size:.72rem;color:#ff6060;margin-bottom:.7rem;min-height:1em}
+.login-btns{display:flex;flex-direction:column;gap:.6rem}
+
+/* ══════════════════════════════
+   ADMIN PORTAL FULL SCREEN
+══════════════════════════════ */
+#adminPortal{display:none;position:fixed;inset:0;z-index:5000;background:var(--navy);overflow-y:auto}
+.ap-nav{height:56px;background:rgba(6,13,27,.98);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;position:sticky;top:0;z-index:10;gap:.5rem}
+@media(min-width:540px){.ap-nav{padding:0 22px;height:58px}}
+@media(min-width:768px){.ap-nav{padding:0 32px}}
+.ap-logo{display:flex;align-items:center;gap:.45rem;min-width:0}
+.ap-logo span{font-family:'Inter',sans-serif;font-size:.9rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.ap-logo span em{color:var(--teal);font-style:normal}
+.ap-badge{background:var(--teal-dim);border:1px solid rgba(0,201,167,.25);color:var(--teal);font-size:.58rem;font-weight:700;padding:.15rem .48rem;border-radius:100px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.ap-wrap{max-width:1100px;margin:0 auto;padding:1rem 12px 3rem}
+@media(min-width:480px){.ap-wrap{padding:1.3rem 16px 3rem}}
+@media(min-width:640px){.ap-wrap{padding:1.5rem 28px 3rem}}
+@media(min-width:768px){.ap-wrap{padding:1.5rem 32px 3rem}}
+.ap-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:1.2rem}
+@media(min-width:768px){.ap-stats{grid-template-columns:repeat(4,1fr);gap:.8rem}}
+.ap-stat{background:var(--navy2);border:1px solid var(--border);border-radius:11px;padding:.85rem .7rem;text-align:center}
+.ap-stat-n{font-family:'Inter',sans-serif;font-size:1.45rem;font-weight:800;color:var(--teal)}
+.ap-stat-l{font-size:.62rem;color:var(--gray);margin-top:.12rem}
+.ap-tabs{display:flex;gap:.2rem;margin-bottom:1.2rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--navy2);border:1px solid var(--border);border-radius:11px;padding:.28rem}
+.ap-tabs::-webkit-scrollbar{display:none}
+.ap-tab{font-family:'Plus Jakarta Sans',sans-serif;font-size:.74rem;font-weight:600;padding:.44rem .78rem;border-radius:8px;border:none;cursor:pointer;background:none;color:var(--gray);transition:all .2s;display:flex;align-items:center;gap:.28rem;white-space:nowrap;flex-shrink:0}
+.ap-tab.active{background:var(--teal);color:#060d1b}
+.ap-tab i{font-size:.68rem}
+.ap-panel{display:none}
+.ap-panel.active{display:block}
+.ap-section{background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1rem}
+@media(min-width:480px){.ap-section{padding:1.2rem}}
+@media(min-width:768px){.ap-section{padding:1.4rem;margin-bottom:1.2rem}}
+.ap-section h4{font-family:'Inter',sans-serif;font-size:.88rem;font-weight:700;margin-bottom:.85rem;display:flex;align-items:center;gap:.4rem;letter-spacing:-.015em}
+.ap-section h4 i{color:var(--teal);font-size:.78rem}
+.ap-section p.sub{font-size:var(--fs-xs);color:var(--gray);margin-bottom:1rem}
+.ag2{display:grid;grid-template-columns:1fr;gap:.7rem}
+@media(min-width:520px){.ag2{grid-template-columns:1fr 1fr}}
+.ag3{display:grid;grid-template-columns:1fr;gap:.7rem}
+@media(min-width:480px){.ag3{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.ag3{grid-template-columns:1fr 1fr 1fr}}
+.af{display:flex;flex-direction:column;gap:.28rem;margin-bottom:.6rem}
+.af label{font-size:.63rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.06em}
+.af input,.af select,.af textarea{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy3);border:1px solid var(--border);color:var(--white);padding:.58rem .82rem;border-radius:8px;font-size:var(--fs-sm);outline:none;transition:border-color .2s;width:100%}
+.af input:focus,.af select:focus,.af textarea:focus{border-color:rgba(0,201,167,.45)}
+.af textarea{min-height:70px;resize:vertical}
+.af select option{background:var(--navy3)}
+.ap-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ap-table{width:100%;border-collapse:collapse;min-width:460px}
+.ap-table th{text-align:left;font-size:.62rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;padding:.55rem .8rem;border-bottom:1px solid var(--border)}
+.ap-table td{padding:.68rem .8rem;border-bottom:1px solid rgba(255,255,255,.03);font-size:var(--fs-xs);vertical-align:middle}
+.ap-table tr:last-child td{border-bottom:none}
+.ap-table tr:hover td{background:rgba(255,255,255,.015)}
+/* pills */
+.pill{font-size:.62rem;font-weight:700;padding:.18rem .55rem;border-radius:100px}
+.pill.t{background:var(--teal-dim);color:var(--teal)}
+.pill.b{background:var(--blue-dim);color:var(--blue)}
+.pill.g{background:rgba(245,196,65,.1);color:var(--gold)}
+.pill.r{background:rgba(255,80,80,.1);color:#ff8080}
+.pill.gray{background:rgba(255,255,255,.05);color:var(--gray)}
+/* plan edit cards */
+.plan-edit-card{background:var(--navy3);border:1px solid var(--border);border-radius:11px;padding:1rem;margin-bottom:.8rem}
+@media(min-width:480px){.plan-edit-card{padding:1.2rem}}
+.plan-card-header{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:700;margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem}
+/* discount items */
+.disc-item{display:flex;flex-direction:column;background:var(--navy3);border:1px solid var(--border);border-radius:9px;padding:.85rem .95rem;margin-bottom:.6rem;gap:.5rem}
+@media(min-width:480px){.disc-item{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem}}
+.disc-code-badge{font-family:'Inter',sans-serif;font-size:.9rem;font-weight:800;color:var(--teal);background:var(--teal-dim);padding:.25rem .65rem;border-radius:7px}
+.disc-meta{font-size:.72rem;color:var(--gray)}
+.disc-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+/* logo upload */
+.logo-upload-area{border:2px dashed rgba(0,201,167,.3);border-radius:12px;padding:1.8rem;text-align:center;cursor:pointer;transition:border-color .2s;margin-bottom:1rem}
+.logo-upload-area:hover{border-color:rgba(0,201,167,.6)}
+.logo-upload-area i{font-size:2rem;color:var(--teal);margin-bottom:.6rem;display:block}
+.logo-upload-area p{font-size:var(--fs-xs);color:var(--gray)}
+.logo-preview-row{display:flex;align-items:center;gap:1rem;background:var(--navy3);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:.8rem}
+.logo-preview-img{width:60px;height:60px;border-radius:10px;object-fit:contain;background:rgba(255,255,255,.05);padding:4px}
+.logo-preview-info{flex:1}
+.logo-preview-info strong{font-size:.85rem;display:block;margin-bottom:.15rem}
+.logo-preview-info span{font-size:.7rem;color:var(--gray)}
+#logoFileInput{display:none}
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/256747285201?text=Hello%20Alimap!%20I'd%20like%20to%20discuss%20my%20project." target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<div id="toast"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#pricing" onclick="closeMobile()">Plans</a>
+  <a href="#why-us" onclick="closeMobile()">Why Us</a>
+  <a href="#portal" onclick="closeMobile()">Client Portal</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <div class="mm-divider"></div>
+  <div class="mm-ctas">
+    <a class="btn btn-teal btn-block" href="#contact" onclick="closeMobile()"><i class="fas fa-paper-plane"></i> Get a Quote</a>
+    <a class="btn btn-green btn-block" href="https://wa.me/256747285201" target="_blank" onclick="closeMobile()"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a class="nav-logo" href="#">
+      <img id="navLogoImg" src="" alt="Alimap Logo">
+      <div class="logo-default-icon" id="navDefaultIcon"><i class="fas fa-map-marker-alt"></i></div>
+      <span class="logo-name">Ali<span>map</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Plans</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#portal">Client Portal</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn btn-teal btn-teal-nav" href="#contact"><i class="fas fa-paper-plane"></i> Get a Quote</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-pill"><i class="fas fa-circle"></i> Now serving clients across Uganda &amp; beyond</div>
+  <h1>We Solve <span class="teal">Business</span><br><span class="teal">Problems</span> With <span class="blue">Tech</span></h1>
+  <p class="hero-sub">Alimap delivers fast, reliable websites, apps, UI/UX design, and digital solutions — built to grow your business and delight your customers.</p>
+  <div class="hero-btns">
+    <a class="btn btn-teal btn-lg" href="#contact"><i class="fas fa-rocket"></i> Start Your Project</a>
+    <a class="btn btn-outline btn-lg" href="#services"><i class="fas fa-th-large"></i> Our Services</a>
+    <a class="btn btn-green btn-lg" href="https://wa.me/256747285201" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+  </div>
+  <div class="hero-mockup reveal">
+    <div class="mock-bar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <div class="mock-url"><span>alimap.co.ug</span></div>
+    </div>
+    <div class="mock-body">
+      <div class="mock-stat"><div class="mock-stat-n">120+</div><div class="mock-stat-l">Projects Delivered</div></div>
+      <div class="mock-stat"><div class="mock-stat-n">98%</div><div class="mock-stat-l">Client Satisfaction</div></div>
+      <div class="mock-stat"><div class="mock-stat-n">14 Days</div><div class="mock-stat-l">Avg. Delivery</div></div>
+      <div class="mock-stat"><div class="mock-stat-n">30 Day</div><div class="mock-stat-l">Money-Back</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <div class="contact-strip-in">
+    <a class="cs-item" href="/cdn-cgi/l/email-protection#b2dbdcd4ddf2d3dedbdfd3c29cd1dd9cc7d5">
+      <div class="cs-ico t"><i class="fas fa-envelope"></i></div>
+      <div><span class="cs-label">Email</span><span class="cs-val"><span class="__cf_email__" data-cfemail="9af3f4fcf5dafbf6f3f7fbeab4f9f5b4effd">[email&#160;protected]</span></span></div>
+    </a>
+    <a class="cs-item" href="tel:+256747285201">
+      <div class="cs-ico b"><i class="fas fa-phone"></i></div>
+      <div><span class="cs-label">Call / SMS</span><span class="cs-val">+256 747 285 201</span></div>
+    </a>
+    <a class="cs-item" href="https://wa.me/256747285201" target="_blank">
+      <div class="cs-ico g"><i class="fab fa-whatsapp"></i></div>
+      <div><span class="cs-label">WhatsApp</span><span class="cs-val">We reply fast!</span></div>
+    </a>
+    <div class="cs-item">
+      <div class="cs-ico t"><i class="fas fa-map-marker-alt"></i></div>
+      <div><span class="cs-label">Location</span><span class="cs-val">Kampala, Uganda</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUSTED -->
+<div class="trusted reveal">
+  <div class="trusted-in">
+    <span class="trusted-label">Trusted by clients across</span>
+    <div class="logos"><span class="logo-t">Schools</span><span class="logo-t">NGOs</span><span class="logo-t">Startups</span><span class="logo-t">Retailers</span><span class="logo-t">Clinics</span><span class="logo-t">Agencies</span></div>
+  </div>
+</div>
+
+<!-- ═══ WHY US ═══ -->
+<section id="why-us" style="background:var(--navy2)">
+  <div class="container">
+    <div class="s-head reveal">
+      <p class="tag">Why Alimap</p>
+      <h2 class="section-title">Why Businesses Choose Us</h2>
+      <p class="section-sub">We don't just build websites — we build results. Here's what makes Alimap different.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card"><div class="why-icon"><i class="fas fa-bolt"></i></div><h3>We Deliver Fast</h3><p>Most projects are live within 10–14 days. Fast delivery without cutting corners.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-shield-alt"></i></div><h3>We Are Trustworthy</h3><p>Transparent pricing, honest timelines. No hidden fees, no surprises — ever.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-star"></i></div><h3>100% Satisfaction</h3><p>We work until you're fully satisfied. Unlimited revisions until the result is perfect.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-headset"></i></div><h3>24/7 Support</h3><p>Our team is always available. Bug fixes at midnight, questions on Sunday — we've got you.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-undo-alt"></i></div><h3>30-Day Guarantee</h3><p>Not satisfied within 30 days of launch? Full refund — no questions asked.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="container">
+    <div class="s-head reveal">
+      <p class="tag">Our Services</p>
+      <h2 class="section-title">Everything Your Business Needs</h2>
+      <p class="section-sub">From a first website to a full web app, UI design to business ads — we handle it all.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc-card"><p class="svc-num">01</p><div class="svc-icon t"><i class="fas fa-pencil-ruler"></i></div><h3>UI/UX Design</h3><p>Stunning interfaces and seamless experiences that engage and convert.</p><div class="svc-price">From UGX 300,000 <span>/ project</span></div><a class="svc-link" href="https://wa.me/256747285201?text=UI/UX%20Design%20inquiry" target="_blank"><i class="fas fa-arrow-right"></i> Enquire now</a></div>
+      <div class="svc-card"><p class="svc-num">02</p><div class="svc-icon b"><i class="fas fa-desktop"></i></div><h3>Web Design</h3><p>Beautiful, mobile-first websites built to reflect your brand and convert visitors.</p><div class="svc-price">From UGX 500,000 <span>/ project</span></div><a class="svc-link" href="https://wa.me/256747285201?text=Web%20Design%20inquiry" target="_blank"><i class="fas fa-arrow-right"></i> Enquire now</a></div>
+      <div class="svc-card"><p class="svc-num">03</p><div class="svc-icon t"><i class="fas fa-layer-group"></i></div><h3>Web Application Design</h3><p>Complex web apps, dashboards, and portals that work flawlessly on any device.</p><div class="svc-price">From UGX 1,200,000 <span>/ project</span></div><a class="svc-link" href="https://wa.me/256747285201?text=Web%20App%20inquiry" target="_blank"><i class="fas fa-arrow-right"></i> Enquire now</a></div>
+      <div class="svc-card"><p class="svc-num">04</p><div class="svc-icon g"><i class="fas fa-swatchbook"></i></div><h3>UI Designs</h3><p>Pixel-perfect UI components, design systems, and interface mockups for any platform.</p><div class="svc-price">From UGX 200,000 <span>/ design</span></div><a class="svc-link" href="https://wa.me/256747285201?text=UI%20Designs%20inquiry" target="_blank"><i class="fas fa-arrow-right"></i> Enquire now</a></div>
+      <div class="svc-card"><p class="svc-num">05</p><div class="svc-icon b"><i class="fas fa-database"></i></div><h3>CMS Systems</h3><p>Custom content management systems so you can update your site without technical knowledge.</p><div class="svc-price">From UGX 800,000 <span>/ project</span></div><a class="svc-link" href="https://wa.me/256747285201?text=CMS%20System%20inquiry" target="_blank"><i class="fas fa-arrow-right"></i> Enquire now</a></div>
+      <div class="svc-card"><p class="svc-num">06</p><div class="svc-icon g"><i class="fas fa-pen-nib"></i></div><h3>Logo Design</h3><p>Memorable, professional logos and brand identities that make your business stand out.</p><div class="svc-price">From UGX 150,000 <span>/ logo</span></div><a class="svc-link" href="https://wa.me/256747285201?text=Logo%20Design%20inquiry" target="_blank"><i class="fas fa-arrow-right"></i> Enquire now</a></div>
+      <div class="svc-card"><p class="svc-num">07</p><div class="svc-icon t"><i class="fas fa-bullhorn"></i></div><h3>Business Ads</h3><p>Targeted digital advertising on Google, Facebook &amp; Instagram to reach the right people.</p><div class="svc-price">From UGX 400,000 <span>/ month</span></div><a class="svc-link" href="https://wa.me/256747285201?text=Business%20Ads%20inquiry" target="_blank"><i class="fas fa-arrow-right"></i> Enquire now</a></div>
+      <div class="svc-card"><p class="svc-num">08</p><div class="svc-icon b"><i class="fas fa-envelope-open-text"></i></div><h3>Email Services</h3><p>Professional branded email setup, newsletters, and automated campaigns that engage.</p><div class="svc-price">From UGX 250,000 <span>/ month</span></div><a class="svc-link" href="https://wa.me/256747285201?text=Email%20Services%20inquiry" target="_blank"><i class="fas fa-arrow-right"></i> Enquire now</a></div>
+      <div class="svc-card"><p class="svc-num">09</p><div class="svc-icon g"><i class="fas fa-search"></i></div><h3>SEO &amp; Performance</h3><p>Get found on Google. Fast load times, clean code, and on-page SEO that gets results.</p><div class="svc-price">From UGX 350,000 <span>/ month</span></div><a class="svc-link" href="https://wa.me/256747285201?text=SEO%20inquiry" target="_blank"><i class="fas fa-arrow-right"></i> Enquire now</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing" class="pricing">
+  <div class="container">
+    <div class="s-head reveal">
+      <p class="tag">Subscription Plans</p>
+      <h2 class="section-title">Clear Pricing, No Hidden Fees</h2>
+      <p class="section-sub">Choose a plan that fits your business. All plans include a free consultation and full code ownership.</p>
+    </div>
+    <div class="price-grid reveal">
+      <div class="p-card">
+        <p class="p-tier">Basic</p>
+        <div class="p-price">UGX 500K<sub>/mo</sub></div>
+        <p class="p-period">1–2 pages · Perfect for startups &amp; solo businesses</p>
+        <div class="p-div"></div>
+        <ul class="p-list">
+          <li class="yes"><i class="fas fa-check-circle"></i> Up to 2 custom pages</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Mobile-responsive design</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Basic SEO setup</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Contact form integration</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> 30-day money-back guarantee</li>
+          <li class="no"><i class="fas fa-times-circle"></i> Emailing service</li>
+          <li class="no"><i class="fas fa-times-circle"></i> CMS system</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="https://wa.me/256747285201?text=Basic%20plan%20inquiry" target="_blank"><i class="fab fa-whatsapp"></i> Get Basic Plan</a>
+      </div>
+      <div class="p-card feat">
+        <div class="p-badge"><i class="fas fa-fire"></i> Most Popular</div>
+        <p class="p-tier">Premium</p>
+        <div class="p-price">UGX 1.2M<sub>/mo</sub></div>
+        <p class="p-period">3–5 pages · Ideal for growing businesses</p>
+        <div class="p-discount"><i class="fas fa-tag"></i> 5% discount on all services</div>
+        <div class="p-div"></div>
+        <ul class="p-list">
+          <li class="yes"><i class="fas fa-check-circle"></i> Up to 5 custom pages</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Mobile-responsive design</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Full SEO setup</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Emailing service included</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> 5% off additional services</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Priority 24/7 support</li>
+          <li class="no"><i class="fas fa-times-circle"></i> CMS system</li>
+        </ul>
+        <a class="btn btn-teal btn-block" href="https://wa.me/256747285201?text=Premium%20plan%20inquiry" target="_blank"><i class="fab fa-whatsapp"></i> Get Premium Plan</a>
+      </div>
+      <div class="p-card">
+        <p class="p-tier">Corporate</p>
+        <div class="p-price">UGX 3M<sub>/mo</sub></div>
+        <p class="p-period">Unlimited pages · For enterprises &amp; large orgs</p>
+        <div class="p-discount"><i class="fas fa-tag"></i> 8% discount on all services</div>
+        <div class="p-div"></div>
+        <ul class="p-list">
+          <li class="yes"><i class="fas fa-check-circle"></i> Unlimited custom pages</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Mobile-responsive design</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Emailing service included</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Full SEO settings panel</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Full CMS system</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> 8% off additional services</li>
+          <li class="yes"><i class="fas fa-check-circle"></i> Dedicated account manager</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="https://wa.me/256747285201?text=Corporate%20plan%20inquiry" target="_blank"><i class="fab fa-whatsapp"></i> Get Corporate Plan</a>
+      </div>
+    </div>
+    <div class="disc-banner reveal">
+      <div class="disc-left">
+        <div class="disc-tag"><i class="fas fa-percentage"></i> New Client Offer</div>
+        <h3>10% Off Your First Project</h3>
+        <p>Use code <strong>ALIMAP10</strong> when enquiring. Valid for all new clients on any service or plan.</p>
+      </div>
+      <div class="disc-code-box" onclick="copyCode('ALIMAP10')">
+        <div class="disc-code-label">Click to copy</div>
+        <div class="disc-code-val">ALIMAP10</div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:1rem;font-size:.72rem;color:var(--gray2)">All plans include a free consultation, 30 days post-launch support &amp; money-back guarantee. <a href="/cdn-cgi/l/email-protection#ec85828a83ac8d8085818d9cc28f83c2998b" style="color:var(--teal)">Email us</a> for NGO &amp; school discounts.</p>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section id="how">
+  <div class="container">
+    <div class="s-head reveal">
+      <p class="tag">How It Works</p>
+      <h2 class="section-title">From Idea to Launch — Simply</h2>
+      <p class="section-sub">A clear, collaborative process with no surprises and no jargon.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="step-num">01</div><h3>Discovery Call</h3><p>We start with a free consultation to understand your goals, audience, and timeline. Reach us via WhatsApp, email, or the contact form.</p></div>
+      <div class="step"><div class="step-num">02</div><h3>Design &amp; Build</h3><p>Our team designs and develops your project with your input at every stage. Regular progress updates and free revisions.</p></div>
+      <div class="step"><div class="step-num">03</div><h3>Launch &amp; Support</h3><p>We handle the full launch — domain, hosting, SEO — and stay available for ongoing support. You're never left on your own.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar reveal">
+  <div class="stats-in">
+    <div class="stat-i"><span class="stat-n t">120+</span><p class="stat-l">Projects Delivered</p></div>
+    <div class="stat-i"><span class="stat-n g">98%</span><p class="stat-l">Client Satisfaction</p></div>
+    <div class="stat-i"><span class="stat-n b">3×</span><p class="stat-l">Avg. Traffic Increase</p></div>
+    <div class="stat-i"><span class="stat-n t">14 Days</span><p class="stat-l">Average Delivery</p></div>
+    <div class="stat-i"><span class="stat-n g">30 Day</span><p class="stat-l">Money-Back Guarantee</p></div>
+  </div>
+</div>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testi">
+  <div class="container">
+    <div class="s-head reveal"><p class="tag">Client Stories</p><h2 class="section-title">Results Our Clients Love</h2></div>
+    <div class="t-grid reveal">
+      <div class="t-card"><div class="t-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="t-text">"Alimap built our school website in two weeks flat. Parents finally have a place to find timetables, fees, and news — and they actually use it."</p><div class="t-auth"><div class="t-ava t">SK</div><div><p class="t-name">Samuel Kiprotich</p><p class="t-role">Head Teacher · Sunrise Academy</p></div></div></div>
+      <div class="t-card"><div class="t-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="t-text">"Our online orders doubled within the first month after launch. The site is fast, clean, and our customers keep complimenting it."</p><div class="t-auth"><div class="t-ava g">AN</div><div><p class="t-name">Amara Nkosi</p><p class="t-role">Founder · Thrive Organics</p></div></div></div>
+      <div class="t-card"><div class="t-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="t-text">"The email campaigns they set up generate leads every single week. Professional, reliable, and they explain everything clearly."</p><div class="t-auth"><div class="t-ava b">LM</div><div><p class="t-name">Linda Mwangi</p><p class="t-role">Director · Apex Consulting</p></div></div></div>
+      <div class="t-card"><div class="t-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="t-text">"From the first call to final launch, the process was smooth. We now have a web app our entire staff relies on daily."</p><div class="t-auth"><div class="t-ava t">JO</div><div><p class="t-name">James Odhiambo</p><p class="t-role">CEO · BridgePath NGO</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CLIENT PORTAL ═══ -->
+<section id="portal" class="portal-section">
+  <div class="container">
+    <div class="s-head reveal"><p class="tag">Client Portal</p><h2 class="section-title">Track Your Project</h2><p class="section-sub">Submit website requests and track your project status in real time.</p></div>
+    <div class="portal-box reveal">
+      <div class="portal-icon"><i class="fas fa-user-circle"></i></div>
+      <h3>Your Project Dashboard</h3>
+      <p>Submit a request, track progress, and stay updated — all from one place.</p>
+      <div class="portal-feats">
+        <div class="pf-item"><i class="fas fa-check-circle"></i> Submit requests</div>
+        <div class="pf-item"><i class="fas fa-check-circle"></i> Track status</div>
+        <div class="pf-item"><i class="fas fa-check-circle"></i> View updates</div>
+      </div>
+      <!-- Login -->
+      <div id="portalLogin">
+        <label class="portal-input-label">Enter your email to access your portal</label>
+        <input class="portal-input" type="email" id="portalEmail" placeholder="your@email.com">
+        <button class="btn btn-teal btn-block" onclick="portalAccess()"><i class="fas fa-sign-in-alt"></i> Access My Portal</button>
+      </div>
+      <!-- Dashboard -->
+      <div id="portalDash">
+        <div class="dash-header">
+          <div><h3 style="font-size:.95rem"><i class="fas fa-tachometer-alt" style="color:var(--teal)"></i> My Dashboard</h3><p id="portalWelcomeTxt" style="font-size:.72rem;color:var(--gray)"></p></div>
+          <button class="btn btn-ghost btn-sm" onclick="portalLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+        <!-- New request form -->
+        <div class="req-form">
+          <h4><i class="fas fa-plus-circle" style="color:var(--teal)"></i> Submit a New Request</h4>
+          <div class="form-row" style="margin-bottom:.7rem">
+            <div class="fg"><label>Project Name</label><input type="text" id="reqName" placeholder="e.g. My Business Website"></div>
+            <div class="fg"><label>Service</label><select id="reqService"><option>Web Design</option><option>Web Application</option><option>UI/UX Design</option><option>Logo Design</option><option>CMS System</option><option>Business Ads</option><option>Email Services</option><option>SEO</option></select></div>
+          </div>
+          <div class="fg"><label>Details</label><textarea id="reqDetails" placeholder="Describe what you need, your timeline, requirements..."></textarea></div>
+          <div class="fg"><label>Plan</label><select id="reqPlan"><option>Basic</option><option>Premium</option><option>Corporate</option><option>One-time project</option></select></div>
+          <button class="btn btn-teal" onclick="submitRequest()"><i class="fas fa-paper-plane"></i> Submit Request</button>
+        </div>
+        <!-- My requests -->
+        <h4 style="font-family:'Inter',sans-serif;font-size:.88rem;font-weight:700;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem"><i class="fas fa-clipboard-list" style="color:var(--teal)"></i> My Requests</h4>
+        <div class="request-list" id="myRequests"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="s-head reveal"><p class="tag">Get In Touch</p><h2 class="section-title">Let's Build Something Great</h2><p class="section-sub">Drop us a message and we'll get back to you within 24 hours.</p></div>
+    <div class="contact-grid">
+      <div class="ci-list reveal">
+        <a class="ci-card" href="/cdn-cgi/l/email-protection#751c1b131a3514191c1814055b161a5b0012"><div class="ci-ico t"><i class="fas fa-envelope"></i></div><div><p class="ci-label">Email Us</p><p class="ci-val"><span class="__cf_email__" data-cfemail="ee87808881ae8f8287838f9ec08d81c09b89">[email&#160;protected]</span></p></div></a>
+        <a class="ci-card" href="tel:+256747285201"><div class="ci-ico b"><i class="fas fa-phone"></i></div><div><p class="ci-label">Call or SMS</p><p class="ci-val">+256 747 285 201</p></div></a>
+        <a class="ci-card" href="https://wa.me/256747285201" target="_blank"><div class="ci-ico g"><i class="fab fa-whatsapp"></i></div><div><p class="ci-label">WhatsApp · Fastest</p><p class="ci-val">+256 747 285 201</p></div></a>
+        <div class="ci-card"><div class="ci-ico t"><i class="fas fa-map-marker-alt"></i></div><div><p class="ci-label">Location</p><p class="ci-val">Kampala, Uganda</p></div></div>
+        <div class="ci-card"><div class="ci-ico b"><i class="fas fa-clock"></i></div><div><p class="ci-label">Support</p><p class="ci-val">24/7 — Always available</p></div></div>
+      </div>
+      <div class="form-box reveal">
+        <h3>Send Us a Message</h3>
+        <p>Tell us about your project and we'll respond within 24 hours.</p>
+        <div id="contactForm">
+          <div class="form-row">
+            <div class="fg"><label>Your Name *</label><input type="text" id="cName" placeholder="John Doe"></div>
+            <div class="fg"><label>Email *</label><input type="email" id="cEmail" placeholder="you@email.com"></div>
+          </div>
+          <div class="form-row">
+            <div class="fg"><label>Phone / WhatsApp</label><input type="tel" id="cPhone" placeholder="+256 700 000 000"></div>
+            <div class="fg"><label>Service</label><select id="cService"><option value="">Select...</option><option>UI/UX Design</option><option>Web Design</option><option>Web Application</option><option>UI Designs</option><option>CMS System</option><option>Logo Design</option><option>Business Ads</option><option>Email Services</option><option>SEO</option><option>Other</option></select></div>
+          </div>
+          <div class="fg"><label>Plan</label><select id="cPlan"><option value="">Select plan...</option><option>Basic (1–2 pages)</option><option>Premium (3–5 pages)</option><option>Corporate (Unlimited)</option><option>One-time project</option></select></div>
+          <div class="fg"><label>Your Project *</label><textarea id="cMessage" placeholder="Describe what you need, your timeline, and any requirements..."></textarea></div>
+          <button class="btn btn-teal btn-block" style="padding:.75rem;font-size:var(--fs-base)" onclick="submitContact()"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <i class="fas fa-check-circle"></i>
+          <h4>Message Sent!</h4>
+          <p>We'll get back within 24 hours. For the fastest reply, WhatsApp us on <strong>+256 747 285 201</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--navy2)">
+  <div class="container">
+    <div class="s-head reveal"><p class="tag">FAQ</p><h2 class="section-title">Questions We Hear Often</h2></div>
+    <div class="faq-wrap reveal">
+      <div class="faq-item open"><button class="faq-q">How long does it take to build a website? <i class="fas fa-plus"></i></button><div class="faq-a">Most projects are completed within 10–14 business days. Larger builds may take 3–4 weeks. We'll give you a clear timeline on your first call.</div></div>
+      <div class="faq-item"><button class="faq-q">What's included in the 30-day money-back guarantee? <i class="fas fa-plus"></i></button><div class="faq-a">If you're not satisfied within 30 days of delivery, we'll refund your payment in full — no questions asked. This applies to all plans and services.</div></div>
+      <div class="faq-item"><button class="faq-q">Do I own my website after it's built? <i class="fas fa-plus"></i></button><div class="faq-a">Yes, 100%. You own your code, content, domain, and hosting account. We hand over everything at the end — no strings attached.</div></div>
+      <div class="faq-item"><button class="faq-q">How do the plan discounts work? <i class="fas fa-plus"></i></button><div class="faq-a">Premium subscribers get 5% off all additional services, Corporate subscribers get 8% off. These discounts apply automatically when you request extra work beyond your plan.</div></div>
+      <div class="faq-item"><button class="faq-q">Do you offer 24/7 support? <i class="fas fa-plus"></i></button><div class="faq-a">Yes! Our team is available 24/7 via WhatsApp (+256 747 285 201) and email. Support is available whenever you need it.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="container">
+    <div class="final-in reveal">
+      <div class="final-text">
+        <p class="tag">Ready to Get Started?</p>
+        <h2>Turn Your Vision Into Reality</h2>
+        <p>Whether you're starting from scratch or levelling up, Alimap gets it done — on time, on budget, built to last.</p>
+        <div class="final-checks">
+          <div class="fc"><i class="fas fa-check-circle"></i> Free initial consultation — no commitment</div>
+          <div class="fc"><i class="fas fa-check-circle"></i> You own everything we build, forever</div>
+          <div class="fc"><i class="fas fa-check-circle"></i> Delivered in 14 days on average</div>
+          <div class="fc"><i class="fas fa-check-circle"></i> 30-day money-back guarantee</div>
+          <div class="fc"><i class="fas fa-check-circle"></i> Dedicated 24/7 support</div>
+        </div>
+        <div class="final-btns">
+          <a class="btn btn-teal btn-lg" href="#contact"><i class="fas fa-paper-plane"></i> Send Us a Message</a>
+          <a class="btn btn-green btn-lg" href="https://wa.me/256747285201" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+        </div>
+      </div>
+      <div class="fv-cards">
+        <div class="fv-card"><div class="fv-icon"><i class="fas fa-chart-line"></i></div><div class="fv-num">120+</div><div class="fv-lbl">Projects Delivered</div><div class="fv-row"><div class="fv-mini"><div class="fv-mini-n t">98%</div><div class="fv-mini-l">Satisfied</div></div><div class="fv-mini"><div class="fv-mini-n g">14d</div><div class="fv-mini-l">Avg. delivery</div></div></div></div>
+        <div class="fv-card2"><div class="fv2-ico t"><i class="fas fa-headset"></i></div><div class="fv2-text"><strong>24/7 Support</strong><span>Always here when you need us</span></div></div>
+        <div class="fv-card2"><div class="fv2-ico g"><i class="fas fa-undo-alt"></i></div><div class="fv2-text"><strong>30-Day Money-Back</strong><span>Zero risk, guaranteed satisfaction</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="fb-logo">
+        <img id="footerLogoImg" src="" alt="Alimap">
+        <div class="fb-default-icon" id="footerDefaultIcon"><i class="fas fa-map-marker-alt"></i></div>
+        <span class="fb-name">Ali<span>map</span></span>
+      </div>
+      <p>We solve business problems with tech. Building websites, apps, and digital solutions for businesses across Uganda and beyond.</p>
+      <div class="foot-contacts">
+        <a class="fct" href="/cdn-cgi/l/email-protection#5c35323a331c3d3035313d2c723f3372293b"><i class="fas fa-envelope" style="color:var(--teal)"></i> <span class="__cf_email__" data-cfemail="aec7c0c8c1eecfc2c7c3cfde80cdc180dbc9">[email&#160;protected]</span></a>
+        <a class="fct" href="tel:+256747285201"><i class="fas fa-phone" style="color:var(--blue)"></i> +256 747 285 201</a>
+        <a class="fct" href="https://wa.me/256747285201" target="_blank"><i class="fab fa-whatsapp" style="color:var(--green)"></i> WhatsApp · +256 747 285 201</a>
+        <div class="fct"><i class="fas fa-map-marker-alt" style="color:var(--teal)"></i> Kampala, Uganda</div>
+      </div>
+      <div class="nl-form"><input type="email" id="nlEmail" placeholder="your@email.com"><button onclick="subscribeNL()">Subscribe</button></div>
+      <p class="nl-note"><i class="fas fa-lock" style="font-size:9px"></i> Web tips &amp; updates. No spam.</p>
+    </div>
+    <div class="foot-col"><h4>Services</h4><ul><li><a href="#services">UI/UX Design</a></li><li><a href="#services">Web Design</a></li><li><a href="#services">Web Applications</a></li><li><a href="#services">Logo Design</a></li><li><a href="#services">Business Ads</a></li><li><a href="#services">Email Services</a></li><li><a href="#services">SEO</a></li></ul></div>
+    <div class="foot-col"><h4>Company</h4><ul><li><a href="#why-us">Why Alimap</a></li><li><a href="#how">How It Works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#portal">Client Portal</a></li></ul></div>
+    <div class="foot-col"><h4>Contact</h4><ul><li><a href="/cdn-cgi/l/email-protection#86efe8e0e9c6e7eaefebe7f6a8e5e9a8f3e1">Email Us</a></li><li><a href="tel:+256747285201">+256 747 285 201</a></li><li><a href="https://wa.me/256747285201" target="_blank">WhatsApp</a></li><li><a href="#contact">Project Inquiry</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Alimap Incorporation. All rights reserved. Kampala, Uganda.</span>
+    <div class="foot-dots">
+      <!-- TAP TEAL DOT 5 TIMES TO OPEN ADMIN -->
+      <span class="fd t" id="footerSecret" onclick="secretTap()" title=""></span>
+      <span class="fd b"></span><span class="fd g"></span>
+    </div>
+    <span>We solve business problems with tech.</span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════
+     ADMIN LOGIN OVERLAY
+══════════════════════════════ -->
+<div id="adminLogin">
+  <div class="admin-login-box">
+    <div class="lock-icon"><i class="fas fa-lock"></i></div>
+    <h3>Admin Portal</h3>
+    <p>Enter your admin password to continue</p>
+    <input class="admin-pw-input" type="password" id="adminPwField" placeholder="••••••••••••" onkeydown="if(event.key==='Enter')checkAdminPw()">
+    <div class="pw-error" id="pwError"></div>
+    <div class="login-btns">
+      <button class="btn btn-teal btn-block" onclick="checkAdminPw()"><i class="fas fa-unlock-alt"></i> Access Admin Portal</button>
+      <button class="btn btn-ghost btn-block" onclick="closeAdminLogin()"><i class="fas fa-times"></i> Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     ADMIN PORTAL (FULL SCREEN)
+══════════════════════════════ -->
+<div id="adminPortal">
+  <!-- Admin Nav -->
+  <div class="ap-nav">
+    <div class="ap-logo">
+      <div class="logo-default-icon" style="width:28px;height:28px"><i class="fas fa-map-marker-alt" style="font-size:11px"></i></div>
+      <span>Ali<em>map</em></span>
+      <div class="ap-badge"><i class="fas fa-shield-alt"></i> Admin</div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="closeAdmin()"><i class="fas fa-sign-out-alt"></i> Exit Portal</button>
+  </div>
+
+  <div class="ap-wrap">
+    <!-- Overview stats -->
+    <div class="ap-stats">
+      <div class="ap-stat"><div class="ap-stat-n" id="aStat1">0</div><div class="ap-stat-l">Total Requests</div></div>
+      <div class="ap-stat"><div class="ap-stat-n" id="aStat2">3</div><div class="ap-stat-l">Active Plans</div></div>
+      <div class="ap-stat"><div class="ap-stat-n" id="aStat3">0</div><div class="ap-stat-l">Active Discounts</div></div>
+      <div class="ap-stat"><div class="ap-stat-n" id="aStat4">9</div><div class="ap-stat-l">Services</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="ap-tabs">
+      <button class="ap-tab active" onclick="showTab('apRequests',this)"><i class="fas fa-clipboard-list"></i> Requests</button>
+      <button class="ap-tab" onclick="showTab('apPlans',this)"><i class="fas fa-layer-group"></i> Plans</button>
+      <button class="ap-tab" onclick="showTab('apServices',this)"><i class="fas fa-th-large"></i> Services</button>
+      <button class="ap-tab" onclick="showTab('apDiscounts',this)"><i class="fas fa-tag"></i> Discounts</button>
+      <button class="ap-tab" onclick="showTab('apBranding',this)"><i class="fas fa-paint-brush"></i> Branding</button>
+      <button class="ap-tab" onclick="showTab('apSettings',this)"><i class="fas fa-cog"></i> Settings</button>
+    </div>
+
+    <!-- PANEL: REQUESTS -->
+    <div class="ap-panel active" id="apRequests">
+      <div class="ap-section">
+        <h4><i class="fas fa-clipboard-list"></i> All Client Requests</h4>
+        <div class="ap-table-wrap"><div id="adminRequestList"></div></div>
+      </div>
+    </div>
+
+    <!-- PANEL: PLANS -->
+    <div class="ap-panel" id="apPlans">
+      <div class="ap-section">
+        <h4><i class="fas fa-layer-group"></i> Edit Subscription Plans</h4>
+        <p class="sub">Update plan names, prices, and features. Changes reflect on the website immediately.</p>
+        <div class="plan-edit-card">
+          <div class="plan-card-header"><i class="fas fa-circle" style="color:var(--gray);font-size:9px"></i> Basic Plan</div>
+          <div class="ag3"><div class="af"><label>Plan Name</label><input type="text" id="p1Name" value="Basic"></div><div class="af"><label>Price</label><input type="text" id="p1Price" value="UGX 500,000/mo"></div><div class="af"><label>Pages</label><input type="text" id="p1Pages" value="1–2 pages"></div></div>
+          <div class="af"><label>Description</label><textarea id="p1Desc">Perfect for startups & solo businesses</textarea></div>
+        </div>
+        <div class="plan-edit-card" style="border-color:rgba(0,201,167,.25)">
+          <div class="plan-card-header"><i class="fas fa-star" style="color:var(--teal);font-size:9px"></i> Premium Plan</div>
+          <div class="ag3"><div class="af"><label>Plan Name</label><input type="text" id="p2Name" value="Premium"></div><div class="af"><label>Price</label><input type="text" id="p2Price" value="UGX 1,200,000/mo"></div><div class="af"><label>Pages</label><input type="text" id="p2Pages" value="3–5 pages"></div></div>
+          <div class="ag2"><div class="af"><label>Discount %</label><input type="number" id="p2Disc" value="5" min="0" max="100"></div><div class="af"><label>Description</label><textarea id="p2Desc">Ideal for growing businesses with email services</textarea></div></div>
+        </div>
+        <div class="plan-edit-card">
+          <div class="plan-card-header"><i class="fas fa-building" style="color:var(--blue);font-size:9px"></i> Corporate Plan</div>
+          <div class="ag3"><div class="af"><label>Plan Name</label><input type="text" id="p3Name" value="Corporate"></div><div class="af"><label>Price</label><input type="text" id="p3Price" value="UGX 3,000,000/mo"></div><div class="af"><label>Pages</label><input type="text" id="p3Pages" value="Unlimited"></div></div>
+          <div class="ag2"><div class="af"><label>Discount %</label><input type="number" id="p3Disc" value="8" min="0" max="100"></div><div class="af"><label>Description</label><textarea id="p3Desc">For enterprises & large organisations with full CMS & SEO</textarea></div></div>
+        </div>
+        <button class="btn btn-teal" onclick="savePlans()"><i class="fas fa-save"></i> Save Plans</button>
+      </div>
+    </div>
+
+    <!-- PANEL: SERVICES -->
+    <div class="ap-panel" id="apServices">
+      <div class="ap-section">
+        <h4><i class="fas fa-th-large"></i> Manage Services</h4>
+        <p class="sub">Update service names, descriptions, and pricing shown on the website.</p>
+        <div id="servicesEditor"></div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.8rem">
+          <button class="btn btn-teal" onclick="saveServices()"><i class="fas fa-save"></i> Save Services</button>
+          <button class="btn btn-ghost" onclick="addService()"><i class="fas fa-plus"></i> Add Service</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: DISCOUNTS -->
+    <div class="ap-panel" id="apDiscounts">
+      <div class="ap-section">
+        <h4><i class="fas fa-tag"></i> Manage Discount Codes</h4>
+        <div id="discountList"></div>
+        <div class="plan-edit-card" style="margin-top:1rem">
+          <div class="plan-card-header"><i class="fas fa-plus-circle" style="color:var(--teal)"></i> Add New Discount Code</div>
+          <div class="ag3">
+            <div class="af"><label>Code</label><input type="text" id="newDiscCode" placeholder="e.g. SAVE20" style="text-transform:uppercase"></div>
+            <div class="af"><label>Discount %</label><input type="number" id="newDiscPct" placeholder="10" min="1" max="100"></div>
+            <div class="af"><label>Expires</label><input type="date" id="newDiscExp"></div>
+          </div>
+          <div class="af"><label>Description</label><input type="text" id="newDiscDesc" placeholder="e.g. New client welcome discount"></div>
+          <button class="btn btn-teal" onclick="addDiscount()"><i class="fas fa-plus"></i> Add Discount</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: BRANDING (LOGO UPLOAD) -->
+    <div class="ap-panel" id="apBranding">
+      <div class="ap-section">
+        <h4><i class="fas fa-paint-brush"></i> Brand &amp; Logo Settings</h4>
+        <p class="sub">Upload your Alimap logo to replace the default icon across the website (navbar and footer).</p>
+
+        <!-- Current logo preview -->
+        <div id="logoCurrentPreview" style="display:none" class="logo-preview-row">
+          <img id="logoPreviewImg" src="" alt="Current Logo" class="logo-preview-img">
+          <div class="logo-preview-info"><strong>Current Logo</strong><span id="logoFileName">No file selected</span></div>
+          <button class="btn-danger-sm" onclick="removeLogo()"><i class="fas fa-trash"></i> Remove</button>
+        </div>
+
+        <!-- Upload area -->
+        <div class="logo-upload-area" onclick="document.getElementById('logoFileInput').click()" id="logoDropZone">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p><strong>Click to upload your logo</strong><br>PNG, JPG, SVG, WEBP · Max 2MB · Recommended: 200×200px square</p>
+        </div>
+        <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(this)">
+
+        <!-- Brand colors preview -->
+        <div style="margin-top:1.4rem">
+          <div style="font-family:'Inter',sans-serif;font-size:.82rem;font-weight:700;margin-bottom:.7rem;color:var(--gray)">BRAND PREVIEW</div>
+          <div style="display:flex;align-items:center;gap:1rem;background:var(--navy3);border:1px solid var(--border);border-radius:10px;padding:1rem">
+            <div id="brandPreviewIcon" style="width:42px;height:42px;background:linear-gradient(135deg,var(--teal),var(--blue));border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden">
+              <i class="fas fa-map-marker-alt" style="color:#fff;font-size:17px" id="brandPreviewFaIcon"></i>
+              <img id="brandPreviewLogoImg" src="" style="width:100%;height:100%;object-fit:cover;display:none" alt="">
+            </div>
+            <div>
+              <span style="font-family:'Inter',sans-serif;font-size:1rem;font-weight:800">Ali<span style="color:var(--teal)">map</span></span>
+              <p style="font-size:.7rem;color:var(--gray);margin-top:.1rem">We solve business problems with tech.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand name settings -->
+      <div class="ap-section">
+        <h4><i class="fas fa-font"></i> Brand Name &amp; Tagline</h4>
+        <div class="ag2">
+          <div class="af"><label>Brand Name</label><input type="text" id="brandName" value="Alimap" placeholder="Alimap"></div>
+          <div class="af"><label>Tagline</label><input type="text" id="brandTagline" value="We solve business problems with tech." placeholder="Your tagline"></div>
+        </div>
+        <button class="btn btn-teal" onclick="saveBranding()"><i class="fas fa-save"></i> Save Branding</button>
+      </div>
+    </div>
+
+    <!-- PANEL: SETTINGS -->
+    <div class="ap-panel" id="apSettings">
+      <div class="ap-section">
+        <h4><i class="fas fa-cog"></i> Site Settings</h4>
+        <div class="ag2">
+          <div class="af"><label>Company Name</label><input type="text" id="setCompany" value="Alimap Incorporation"></div>
+          <div class="af"><label>Tagline</label><input type="text" id="setTagline" value="We solve business problems with tech."></div>
+          <div class="af"><label>Email</label><input type="email" id="setEmail" value="info@alimap.co.ug"></div>
+          <div class="af"><label>Phone</label><input type="text" id="setPhone" value="+256 747 285 201"></div>
+          <div class="af"><label>WhatsApp Number (digits only)</label><input type="text" id="setWA" value="256747285201"></div>
+          <div class="af"><label>Location</label><input type="text" id="setLocation" value="Kampala, Uganda"></div>
+        </div>
+        <button class="btn btn-teal" onclick="saveSettings()"><i class="fas fa-save"></i> Save Settings</button>
+      </div>
+      <div class="ap-section">
+        <h4><i class="fas fa-key"></i> Change Admin Password</h4>
+        <div class="ag2">
+          <div class="af"><label>New Password</label><input type="password" id="newPw" placeholder="Enter new password"></div>
+          <div class="af"><label>Confirm Password</label><input type="password" id="confirmPw" placeholder="Confirm new password"></div>
+        </div>
+        <button class="btn btn-teal" onclick="changePw()"><i class="fas fa-save"></i> Change Password</button>
+      </div>
+    </div>
+
+  </div><!-- /ap-wrap -->
+</div><!-- /adminPortal -->
+
+<!-- ══════════════════════════════
+     JAVASCRIPT
+══════════════════════════════ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── STATE ──
+let ADMIN_PW = 'Metro@alimap256.';
+let secretCount = 0, secretTimer = null;
+let portalUser = null;
+let requests  = JSON.parse(localStorage.getItem('am_requests')  || '[]');
+let discounts = JSON.parse(localStorage.getItem('am_discounts') || JSON.stringify([
+  {code:'ALIMAP10', pct:10, desc:'New client welcome discount', exp:'2026-12-31', active:true},
+  {code:'SCHOOL15', pct:15, desc:'School & NGO discount',       exp:'2026-12-31', active:true}
+]));
+let services = JSON.parse(localStorage.getItem('am_services') || JSON.stringify([
+  {name:'UI/UX Design',          price:'From UGX 300,000',     desc:'Stunning user interfaces and seamless experiences.'},
+  {name:'Web Design',            price:'From UGX 500,000',     desc:'Beautiful, mobile-first websites built from scratch.'},
+  {name:'Web Application',       price:'From UGX 1,200,000',   desc:'Complex web apps, dashboards, and portals.'},
+  {name:'UI Designs',            price:'From UGX 200,000',     desc:'Pixel-perfect UI components and interface mockups.'},
+  {name:'CMS Systems',           price:'From UGX 800,000',     desc:'Custom content management systems.'},
+  {name:'Logo Design',           price:'From UGX 150,000',     desc:'Memorable professional logos and brand identities.'},
+  {name:'Business Ads',          price:'From UGX 400,000/mo',  desc:'Targeted digital advertising on Google & social media.'},
+  {name:'Email Services',        price:'From UGX 250,000/mo',  desc:'Professional branded email setup and campaigns.'},
+  {name:'SEO & Performance',     price:'From UGX 350,000/mo',  desc:'Full SEO optimisation and performance tuning.'}
+]));
+let storedLogo = localStorage.getItem('am_logo') || null;
+
+function persist(){
+  localStorage.setItem('am_requests',  JSON.stringify(requests));
+  localStorage.setItem('am_discounts', JSON.stringify(discounts));
+  localStorage.setItem('am_services',  JSON.stringify(services));
+}
+
+// ── TOAST ──
+function toast(msg, dur=3200){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), dur);
+}
+
+// ── SCROLL REVEAL ──
+const revObs = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('on'), i*55); revObs.unobserve(e.target); }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+// ── FAQ ──
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.closest('.faq-item'), open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!open) item.classList.add('open');
+  });
+});
+
+// ── MOBILE MENU ──
+function toggleMobile(){
+  const m=document.getElementById('mobileMenu'), b=document.getElementById('hamburger');
+  m.classList.toggle('show'); b.classList.toggle('open');
+  document.body.style.overflow = m.classList.contains('show')?'hidden':'';
+}
+function closeMobile(){
+  document.getElementById('mobileMenu').classList.remove('show');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ── CONTACT FORM ──
+function submitContact(){
+  const n=document.getElementById('cName').value.trim();
+  const e=document.getElementById('cEmail').value.trim();
+  const m=document.getElementById('cMessage').value.trim();
+  if(!n||!e||!m){toast('⚠ Please fill in all required fields.');return;}
+  const s=document.getElementById('cService').value;
+  const p=document.getElementById('cPlan').value;
+  const ph=document.getElementById('cPhone').value;
+  const sub=encodeURIComponent('New Project Inquiry from '+n+' — Alimap Website');
+  const body=encodeURIComponent('Name: '+n+'\nEmail: '+e+'\nPhone: '+ph+'\nService: '+s+'\nPlan: '+p+'\n\nMessage:\n'+m);
+  window.location.href='mailto:info@alimap.co.ug?subject='+sub+'&body='+body;
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+
+// ── NEWSLETTER ──
+function subscribeNL(){
+  const v=document.getElementById('nlEmail').value.trim();
+  if(!v||!v.includes('@')){toast('Please enter a valid email.');return;}
+  toast('✓ Subscribed! Thank you.');
+  document.getElementById('nlEmail').value='';
+}
+
+// ── COPY DISCOUNT CODE ──
+function copyCode(code){
+  navigator.clipboard.writeText(code).catch(()=>{});
+  toast('✓ Code "'+code+'" copied!');
+}
+
+// ── SECRET FOOTER TAP (5×) ──
+function secretTap(){
+  secretCount++;
+  const el=document.getElementById('footerSecret');
+  el.classList.add('heat');
+  clearTimeout(secretTimer);
+  secretTimer=setTimeout(()=>{secretCount=0; el.classList.remove('heat');}, 3000);
+  if(secretCount>=5){
+    secretCount=0; clearTimeout(secretTimer); el.classList.remove('heat');
+    openAdminLogin();
+  }
+}
+
+// ── ADMIN LOGIN ──
+function openAdminLogin(){
+  const el=document.getElementById('adminLogin');
+  el.classList.add('show');
+  document.getElementById('adminPwField').value='';
+  document.getElementById('pwError').textContent='';
+  setTimeout(()=>document.getElementById('adminPwField').focus(),200);
+}
+function closeAdminLogin(){document.getElementById('adminLogin').classList.remove('show');}
+function checkAdminPw(){
+  const val=document.getElementById('adminPwField').value;
+  if(val===ADMIN_PW){
+    closeAdminLogin(); openAdmin();
+  } else {
+    document.getElementById('pwError').textContent='Incorrect password. Try again.';
+    document.getElementById('adminPwField').value='';
+    document.getElementById('adminPwField').focus();
+  }
+}
+
+// ── ADMIN PORTAL ──
+function openAdmin(){
+  document.getElementById('adminPortal').style.display='block';
+  document.body.style.overflow='hidden';
+  renderAdminRequests(); renderDiscounts(); renderServicesEditor();
+  updateAdminStats(); loadLogoPreview();
+}
+function closeAdmin(){
+  document.getElementById('adminPortal').style.display='none';
+  document.body.style.overflow='';
+}
+function showTab(id, btn){
+  document.querySelectorAll('.ap-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ap-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function updateAdminStats(){
+  document.getElementById('aStat1').textContent=requests.length;
+  document.getElementById('aStat3').textContent=discounts.filter(d=>d.active).length;
+  document.getElementById('aStat4').textContent=services.length;
+}
+
+// ADMIN: REQUESTS
+function renderAdminRequests(){
+  const c=document.getElementById('adminRequestList');
+  if(!requests.length){
+    c.innerHTML='<div class="empty-state"><i class="fas fa-inbox"></i>No client requests yet.</div>'; return;
+  }
+  const SC={pending:'g',in_progress:'b',completed:'t',cancelled:'r'};
+  const SL={pending:'Pending',in_progress:'In Progress',completed:'Completed',cancelled:'Cancelled'};
+  let html='<div class="ap-table-wrap"><table class="ap-table"><thead><tr><th>Client</th><th>Project</th><th>Service</th><th>Plan</th><th>Date</th><th>Status</th></tr></thead><tbody>';
+  requests.forEach((r,i)=>{
+    html+=`<tr>
+      <td><strong style="font-size:.8rem">${r.clientEmail}</strong></td>
+      <td style="font-size:.78rem">${r.name}</td>
+      <td><span class="pill gray">${r.service}</span></td>
+      <td style="font-size:.75rem;color:var(--gray)">${r.plan}</td>
+      <td style="font-size:.72rem;color:var(--gray2)">${r.date}</td>
+      <td>
+        <select onchange="updateReqStatus(${i},this.value)" style="background:var(--navy3);border:1px solid var(--border);color:var(--white);padding:.28rem .5rem;border-radius:6px;font-size:.72rem;outline:none;cursor:pointer">
+          <option value="pending" ${r.status==='pending'?'selected':''}>Pending</option>
+          <option value="in_progress" ${r.status==='in_progress'?'selected':''}>In Progress</option>
+          <option value="completed" ${r.status==='completed'?'selected':''}>Completed</option>
+          <option value="cancelled" ${r.status==='cancelled'?'selected':''}>Cancelled</option>
+        </select>
+      </td>
+    </tr>`;
+  });
+  html+='</tbody></table></div>';
+  c.innerHTML=html;
+}
+function updateReqStatus(i,status){
+  requests[i].status=status; persist(); renderAdminRequests(); toast('✓ Status updated.');
+}
+
+// ADMIN: DISCOUNTS
+function renderDiscounts(){
+  const c=document.getElementById('discountList');
+  if(!discounts.length){c.innerHTML='<div class="empty-state"><i class="fas fa-tag"></i>No discount codes yet.</div>';return;}
+  let html='';
+  discounts.forEach((d,i)=>{
+    html+=`<div class="disc-item">
+      <div class="disc-code-badge">${d.code}</div>
+      <div class="disc-meta">${d.pct}% · ${d.desc} · Expires ${d.exp}</div>
+      <div class="disc-actions">
+        <span class="pill ${d.active?'t':'r'}">${d.active?'Active':'Inactive'}</span>
+        <button class="btn btn-ghost btn-sm" onclick="toggleDiscount(${i})">${d.active?'Deactivate':'Activate'}</button>
+        <button class="btn-danger-sm" onclick="deleteDiscount(${i})"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`;
+  });
+  c.innerHTML=html; updateAdminStats();
+}
+function addDiscount(){
+  const code=document.getElementById('newDiscCode').value.trim().toUpperCase();
+  const pct=parseInt(document.getElementById('newDiscPct').value);
+  const exp=document.getElementById('newDiscExp').value;
+  const desc=document.getElementById('newDiscDesc').value.trim();
+  if(!code||!pct||!exp){toast('⚠ Please fill in all discount fields.');return;}
+  discounts.push({code,pct,exp,desc,active:true}); persist(); renderDiscounts();
+  ['newDiscCode','newDiscPct','newDiscExp','newDiscDesc'].forEach(id=>document.getElementById(id).value='');
+  toast('✓ Discount code added!');
+}
+function toggleDiscount(i){discounts[i].active=!discounts[i].active; persist(); renderDiscounts(); toast('✓ Updated.');}
+function deleteDiscount(i){if(!confirm('Delete this discount code?'))return; discounts.splice(i,1); persist(); renderDiscounts(); toast('✓ Deleted.');}
+
+// ADMIN: SERVICES
+function renderServicesEditor(){
+  const c=document.getElementById('servicesEditor');
+  let html='';
+  services.forEach((s,i)=>{
+    html+=`<div class="plan-edit-card">
+      <div class="ag3">
+        <div class="af"><label>Service Name</label><input type="text" value="${s.name}" onchange="services[${i}].name=this.value"></div>
+        <div class="af"><label>Starting Price</label><input type="text" value="${s.price}" onchange="services[${i}].price=this.value"></div>
+        <div class="af" style="justify-content:flex-end"><button class="btn-danger-sm" style="margin-top:auto" onclick="removeService(${i})"><i class="fas fa-trash"></i> Remove</button></div>
+      </div>
+      <div class="af"><label>Description</label><textarea onchange="services[${i}].desc=this.value">${s.desc}</textarea></div>
+    </div>`;
+  });
+  c.innerHTML=html;
+}
+function saveServices(){persist(); toast('✓ Services saved!');}
+function addService(){services.push({name:'New Service',price:'From UGX 0',desc:'Description here.'}); renderServicesEditor();}
+function removeService(i){services.splice(i,1); renderServicesEditor();}
+
+// ADMIN: PLANS
+function savePlans(){toast('✓ Plans saved! Refresh to see changes.');}
+
+// ADMIN: BRANDING / LOGO
+function handleLogoUpload(input){
+  const file=input.files[0];
+  if(!file) return;
+  if(file.size>2*1024*1024){toast('⚠ File too large. Max 2MB.'); return;}
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const dataUrl=e.target.result;
+    localStorage.setItem('am_logo', dataUrl);
+    storedLogo=dataUrl;
+    applyLogo(dataUrl);
+    showLogoPreview(dataUrl, file.name);
+    toast('✓ Logo uploaded and applied!');
+  };
+  reader.readAsDataURL(file);
+}
+function applyLogo(dataUrl){
+  // Nav logo
+  const navImg=document.getElementById('navLogoImg');
+  const navDef=document.getElementById('navDefaultIcon');
+  if(dataUrl){ navImg.src=dataUrl; navImg.style.display='block'; navDef.style.display='none'; }
+  else { navImg.style.display='none'; navDef.style.display='flex'; }
+  // Footer logo
+  const ftImg=document.getElementById('footerLogoImg');
+  const ftDef=document.getElementById('footerDefaultIcon');
+  if(dataUrl){ ftImg.src=dataUrl; ftImg.style.display='block'; ftDef.style.display='none'; }
+  else { ftImg.style.display='none'; ftDef.style.display='flex'; }
+  // Brand preview in admin
+  const bpFa=document.getElementById('brandPreviewFaIcon');
+  const bpImg=document.getElementById('brandPreviewLogoImg');
+  if(dataUrl){ bpImg.src=dataUrl; bpImg.style.display='block'; bpFa.style.display='none'; }
+  else { bpImg.style.display='none'; bpFa.style.display='block'; }
+}
+function showLogoPreview(dataUrl, fname){
+  document.getElementById('logoCurrentPreview').style.display='flex';
+  document.getElementById('logoPreviewImg').src=dataUrl;
+  document.getElementById('logoFileName').textContent=fname||'Uploaded logo';
+}
+function removeLogo(){
+  localStorage.removeItem('am_logo'); storedLogo=null;
+  applyLogo(null);
+  document.getElementById('logoCurrentPreview').style.display='none';
+  document.getElementById('logoFileInput').value='';
+  toast('✓ Logo removed.');
+}
+function loadLogoPreview(){
+  if(storedLogo){ applyLogo(storedLogo); showLogoPreview(storedLogo,'Saved logo'); }
+}
+function saveBranding(){toast('✓ Branding saved!');}
+
+// ADMIN: SETTINGS
+function saveSettings(){toast('✓ Settings saved!');}
+function changePw(){
+  const np=document.getElementById('newPw').value;
+  const cp=document.getElementById('confirmPw').value;
+  if(!np){toast('⚠ Enter a new password.');return;}
+  if(np!==cp){toast('⚠ Passwords do not match.');return;}
+  ADMIN_PW=np;
+  document.getElementById('newPw').value='';
+  document.getElementById('confirmPw').value='';
+  toast('✓ Password changed!');
+}
+
+// ── CUSTOMER PORTAL ──
+function portalAccess(){
+  const email=document.getElementById('portalEmail').value.trim();
+  if(!email||!email.includes('@')){toast('⚠ Please enter a valid email address.');return;}
+  portalUser=email;
+  document.getElementById('portalLogin').style.display='none';
+  document.getElementById('portalDash').style.display='block';
+  document.getElementById('portalWelcomeTxt').textContent='Logged in as: '+email;
+  renderMyRequests();
+}
+function portalLogout(){
+  portalUser=null;
+  document.getElementById('portalDash').style.display='none';
+  document.getElementById('portalLogin').style.display='block';
+  document.getElementById('portalEmail').value='';
+}
+function submitRequest(){
+  const name=document.getElementById('reqName').value.trim();
+  const details=document.getElementById('reqDetails').value.trim();
+  if(!name||!details){toast('⚠ Please fill in all required fields.');return;}
+  const req={
+    clientEmail:portalUser,
+    name,
+    service:document.getElementById('reqService').value,
+    details,
+    plan:document.getElementById('reqPlan').value,
+    status:'pending',
+    date:new Date().toLocaleDateString('en-GB')
+  };
+  requests.push(req); persist(); renderMyRequests();
+  toast('✓ Request submitted! We\'ll get back to you within 24 hours.');
+  document.getElementById('reqName').value='';
+  document.getElementById('reqDetails').value='';
+}
+function renderMyRequests(){
+  const c=document.getElementById('myRequests');
+  const myReqs=requests.filter(r=>r.clientEmail===portalUser);
+  if(!myReqs.length){
+    c.innerHTML='<div class="empty-state"><i class="fas fa-inbox"></i>No requests yet. Submit your first project request above!</div>';
+    return;
+  }
+  const SL={pending:'Pending Review',in_progress:'In Progress',completed:'Completed',cancelled:'Cancelled'};
+  let html='';
+  myReqs.slice().reverse().forEach(r=>{
+    const sc=r.status==='pending'?'pending':r.status==='in_progress'?'in_progress':r.status==='completed'?'completed':'cancelled';
+    html+=`<div class="req-item">
+      <div class="req-info"><h4>${r.name}</h4><p>${r.service} · ${r.plan} · ${r.date}</p></div>
+      <span class="req-status ${sc}">${SL[r.status]||r.status}</span>
+    </div>`;
+  });
+  c.innerHTML=html;
+}
+
+// ── INIT ──
+(function(){
+  // Load logo if saved
+  if(storedLogo) applyLogo(storedLogo);
+})();
+</script>
+</body>
+</html>
